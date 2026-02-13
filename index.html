@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Annie ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:"Poppins",sans-serif;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4,#ffd1ff);
+overflow:hidden;
+text-align:center;
+}
+
+/* Pages */
+.page{
+display:none;
+height:100vh;
+padding:20px;
+}
+
+.active{display:block}
+
+/* Headings */
+h1{
+font-family:"Pacifico";
+font-size:36px;
+color:#ff1c6b;
+margin-bottom:10px;
+}
+
+/* Input */
+input{
+padding:12px;
+border:none;
+border-radius:20px;
+width:200px;
+text-align:center;
+}
+
+/* Buttons */
+button{
+padding:18px 40px;
+font-size:20px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+margin:10px;
+transition:0.4s;
+}
+
+#yesBtn{background:#28a745;color:white;}
+#noBtn{background:#dc3545;color:white;}
+
+/* Lock */
+.lock{
+font-size:70px;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+50%{transform:scale(1.1)}
+}
+
+/* Meme */
+#meme{
+width:220px;
+border-radius:20px;
+box-shadow:0 0 15px pink;
+margin:10px auto;
+}
+
+/* Card */
+.card{
+background:white;
+max-width:340px;
+margin:auto;
+padding:18px;
+border-radius:25px;
+box-shadow:0 0 25px pink;
+animation:float 3s ease-in-out infinite;
+
+/* Scroll Fix */
+max-height:75vh;
+overflow-y:auto;
+}
+
+@keyframes float{
+50%{transform:translateY(-8px)}
+}
+
+/* IMAGE FIX */
+img{
+width:100%;
+max-height:280px;     /* Good balance */
+object-fit:contain;  /* Show full photo */
+border-radius:15px;
+background:#fff;
+}
+
+/* Hearts */
+.heart{
+position:fixed;
+top:-10px;
+font-size:18px;
+color:#ff3366;
+animation:fall linear infinite;
+pointer-events:none;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh);opacity:0;}
+}
+
+/* Effects */
+.firework,.confetti{
+position:fixed;
+width:7px;
+height:7px;
+pointer-events:none;
+}
+
+.firework{
+border-radius:50%;
+animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+to{transform:translate(var(--x),var(--y)) scale(0);opacity:0;}
+}
+
+.confetti{
+animation:confetti 2s linear forwards;
+}
+
+@keyframes confetti{
+to{transform:translateY(110vh) rotate(720deg);opacity:0;}
+}
+
+/* Glow */
+.glow{
+animation:glow 1.5s;
+}
+
+@keyframes glow{
+50%{box-shadow:0 0 40px pink}
+}
+
+/* Sky Text */
+#skyText{
+position:fixed;
+top:40%;
+width:100%;
+font-size:40px;
+font-family:"Pacifico";
+color:white;
+text-shadow:0 0 15px pink;
+display:none;
+z-index:999;
+}
+
+/* Secret Heart */
+#secretHeart{
+font-size:32px;
+opacity:0.3;
+cursor:pointer;
+margin-top:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="skyText">Annie 💕 YES!!! 😍</div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+
+<h1>🔐 Love Lock for Annie ❤️</h1>
+<div class="lock">🔒</div>
+
+<p>Enter Password 💖</p><br>
+
+<input type="password" id="pass"><br><br>
+
+<button onclick="checkPass()">Unlock 💘</button>
+
+<p id="error" style="color:red;"></p>
+
+</div>
+
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+
+<h1>Annie, Will You Be My Valentine? 💘</h1>
+
+<img id="meme" src="gif1.gif">
+
+<p style="font-size:40px;">💌💖</p>
+
+<button id="yesBtn" onclick="yesClicked()">YES 😍</button>
+<button id="noBtn" onclick="noClicked()">NO 🙈</button>
+
+</div>
+
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+
+<h1>Happy Valentine's Day Annie 💝</h1>
+
+<div class="card">
+
+<img src="your-photo.jpg">
+
+<h3>My Beautiful Annie ❤️</h3>
+
+<p>
+You are my happiness,<br>
+my comfort,<br>
+my forever 💕<br><br>
+I love you endlessly 😘
+</p><br>
+
+<audio id="song" loop>
+<source src="your-music.mp3">
+</audio>
+
+<button onclick="toggleMusic()">🔊 Play / Pause</button><br><br>
+
+<button onclick="nextPage()">Next ➡️</button>
+
+</div>
+
+</div>
+
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+
+<h1>Thank You Annie 💞</h1>
+
+<div style="font-size:70px;">👩‍❤️‍👨💋</div>
+
+<h2>Forever Yours ❤️</h2>
+<h3>— Anurag 😘</h3>
+
+<div id="secretHeart" onclick="secretTap()">💗</div>
+
+</div>
+
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+
+<h1>💎 Secret For Annie 💎</h1>
+
+<video
+id="secretVideo"
+width="260"
+controls
+playsinline
+style="border-radius:20px;box-shadow:0 0 20px pink;margin:12px 0;"
+>
+
+<source src="secret-video.mp4" type="video/mp4">
+
+</video>
+
+<p style="max-width:280px;margin:auto;">
+
+This video is my heart for you ❤️<br><br>
+You are my forever 💍💖<br><br>
+
+— Anurag 😘
+
+</p><br>
+
+<button onclick="alert('I Love You Annie ❤️ Forever 😘')">
+Tap Me 💕
+</button>
+
+</div>
+
+
+<script>
+
+/* PASSWORD */
+let password="annie123";
+
+/* MEMES */
+let memes=[
+"gif1.gif",
+"gif2.gif",
+"gif3.gif",
+"gif4.gif",
+"gif5.gif"
+];
+
+/* MUSIC STATE */
+let musicMutedByUser=false;
+
+/* CHECK */
+function checkPass(){
+
+let v=document.getElementById("pass").value;
+
+if(v===password){
+showPage(2);
+}else{
+document.getElementById("error").innerText="Wrong Password 😢";
+}
+
+}
+
+/* PAGE */
+function showPage(n){
+
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("active");
+});
+
+document.getElementById("page"+n).classList.add("active");
+
+if(n===3 && !musicMutedByUser){
+document.getElementById("song").play();
+}
+
+}
+
+/* NEXT */
+function nextPage(){
+
+let cur=document.querySelector(".active");
+let id=cur.id.replace("page","");
+showPage(Number(id)+1);
+
+}
+
+/* NO BUTTON */
+let noTexts=[
+"Are you sure? 😢",
+"Really sure? 🥺",
+"Aaloo please 🥹💖",
+"Last chance 😭❤️"
+];
+
+let noCount=0;
+
+function noClicked(){
+
+let n=document.getElementById("noBtn");
+let meme=document.getElementById("meme");
+
+if(noCount<4){
+
+n.innerText=noTexts[noCount];
+n.style.transform="scale("+(1-noCount*0.15)+")";
+meme.src=memes[noCount+1];
+
+noCount++;
+
+}else{
+
+n.style.display="none";
+document.getElementById("yesBtn").innerText="YES 😍😍😍";
+meme.src=memes[4];
+
+}
+
+}
+
+/* YES */
+function yesClicked(){
+
+document.body.classList.add("glow");
+document.getElementById("skyText").style.display="block";
+
+fireworks();
+confetti();
+
+document.getElementById("meme").src=memes[4];
+
+setTimeout(()=>{
+document.getElementById("skyText").style.display="none";
+document.body.classList.remove("glow");
+showPage(3);
+},1600);
+
+}
+
+/* EFFECTS */
+function fireworks(){
+
+for(let i=0;i<90;i++){
+
+let f=document.createElement("div");
+f.className="firework";
+
+let colors=["#ff4d6d","#ffd700","#00ffff","#ff69b4","#fff"];
+
+f.style.background=
+colors[Math.floor(Math.random()*colors.length)];
+
+f.style.left="50%";
+f.style.top="50%";
+
+let x=(Math.random()-0.5)*650+"px";
+let y=(Math.random()-0.5)*650+"px";
+
+f.style.setProperty("--x",x);
+f.style.setProperty("--y",y);
+
+document.body.appendChild(f);
+
+setTimeout(()=>f.remove(),1000);
+}
+
+}
+
+function confetti(){
+
+for(let i=0;i<60;i++){
+
+let c=document.createElement("div");
+c.className="confetti";
+
+let colors=["#ff69b4","#ffd700","#7fffd4","#fff"];
+
+c.style.background=
+colors[Math.floor(Math.random()*colors.length)];
+
+c.style.left=Math.random()*100+"vw";
+c.style.top="-10px";
+
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),2000);
+}
+
+}
+
+/* MUSIC */
+function toggleMusic(){
+
+let s=document.getElementById("song");
+
+if(s.paused){
+s.play();
+musicMutedByUser=false;
+}else{
+s.pause();
+musicMutedByUser=true;
+}
+
+}
+
+/* HEARTS */
+function createHeart(){
+
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(2+Math.random()*3)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),5000);
+}
+
+setInterval(createHeart,280);
+
+
+/* SECRET */
+let secretCount=0;
+
+function secretTap(){
+
+secretCount++;
+
+if(secretCount>=5){
+showPage(5);
+setupVideoMusic();
+}
+
+}
+
+/* VIDEO + MUSIC */
+function setupVideoMusic(){
+
+let v=document.getElementById("secretVideo");
+let m=document.getElementById("song");
+
+if(!v||!m) return;
+
+v.addEventListener("play",()=>m.pause());
+
+v.addEventListener("pause",()=>{
+if(!musicMutedByUser) m.play();
+});
+
+v.addEventListener("ended",()=>{
+if(!musicMutedByUser) m.play();
+});
+
+}
+
+</script>
+
+</body>
+</html>
